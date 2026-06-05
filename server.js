@@ -48,6 +48,7 @@ app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/users',         require('./routes/users'));
 app.use('/api/admin',         require('./routes/admin'));
 app.use('/api/ai',            require('./routes/ai'));
+app.use('/api/upload',         require('./routes/upload'));
 
 /* ── Checklist item patch / delete ─────────────── */
 app.patch('/api/checklist-items/:itemId', auth, async (req, res) => {
