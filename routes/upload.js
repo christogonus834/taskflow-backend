@@ -53,12 +53,16 @@ router.post('/card/:cardId', auth, upload.single('file'), async (req, res) => {
         upsert: false,
       });
 
-    if (uploadError) throw uploadError;
+    if (uploadError) {
+      console.error('[upload] storage error:', uploadError);
+      throw uploadError;
+    }
 
     // Get public URL
-    const { data: { publicUrl } } = supabase.storage
+    const { data: publicUrlData } = supabase.storage
       .from('attachments')
       .getPublicUrl(path);
+    const publicUrl = publicUrlData.publicUrl;
 
     // Save attachment record in DB
     const { data: attachment, error: dbError } = await supabase
